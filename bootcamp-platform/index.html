@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZeroBase | Training Programs Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar topbar--home" role="banner">
+      <div class="container nav-home">
+        <div class="nav-home__brand">
+          <a href="index.html" class="nav-home__logo" aria-label="ZeroBase home">ZB</a>
+          <div class="nav-home__brand-text">
+            <span class="nav-home__site-name">ZeroBase</span>
+            <span class="nav-home__site-tag">Board</span>
+          </div>
+        </div>
+
+        <nav class="nav-links nav-home__links" aria-label="Primary">
+          <a class="nav-home__link active" href="index.html">Home</a>
+          <a class="nav-home__link nav-create-post hidden" href="create-post.html">Post training program</a>
+        </nav>
+
+        <div class="nav-home__actions toolbar">
+          <span class="nav-home__guest-slot" id="navGuestSlot"></span>
+          <div id="profileNavSlot" class="profile-nav-slot"></div>
+        </div>
+      </div>
+      <div class="container nav-home__subbar" aria-label="Quick tools">
+        <div class="nav-home__subbar-inner toolbar">
+          <select id="locationSelect" class="nav-home__select" aria-label="Preferred city">
+            <option value="">All locations</option>
+            <option>Cairo</option>
+            <option>Giza</option>
+            <option>Alexandria</option>
+            <option>Mansoura</option>
+            <option>Aswan</option>
+            <option>Tanta</option>
+          </select>
+
+          <a class="nav-home__compare" href="#homepage-compare" aria-label="Compare selected programs" title="Compare programs">
+            <span class="nav-home__compare-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="7" height="16" rx="1.5" />
+                <rect x="13" y="4" width="7" height="16" rx="1.5" />
+              </svg>
+            </span>
+            <span class="nav-home__compare-badge" id="compareCount">0</span>
+          </a>
+
+          <div class="nav-home__icon-group" role="group" aria-label="Display and sound">
+            <input type="checkbox" id="soundToggle" class="visually-hidden" />
+            <label for="soundToggle" class="nav-home__icon-btn" title="Interface sounds">
+              <span class="visually-hidden">Sound effects</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" />
+              </svg>
+            </label>
+            <input type="checkbox" id="darkToggle" class="visually-hidden" />
+            <label for="darkToggle" class="nav-home__icon-btn" title="Dark mode">
+              <span class="visually-hidden">Dark mode</span>
+              <svg class="nav-home__icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+              </svg>
+              <svg class="nav-home__icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-panel">
+          <h1>Trusted training programs from real companies</h1>
+          <p>Browse opportunities, save what fits you, and apply when you are ready.</p>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <h2>Latest Training Programs</h2>
+        <div class="filters">
+          <input id="searchInput" placeholder="Search by keyword or company..." />
+          <select id="cityFilter"><option value="">All Cities</option><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Mansoura</option><option>Aswan</option><option>Tanta</option></select>
+          <select id="categoryFilter"><option value="">All Categories</option><option>AI</option><option>Web Development</option><option>Cybersecurity</option><option>Data Analysis</option><option>Cloud</option><option>Mobile</option></select>
+          <label class="small"><input type="checkbox" id="verifiedFilter" /> Verified companies only</label>
+          <select id="durationFilter"><option value="">Any Duration</option><option value="short">Up to 8 weeks</option><option value="long">More than 8 weeks</option></select>
+          <select id="priceFilter"><option value="">Free & Paid</option><option value="Free">Free</option><option value="Paid">Paid</option></select>
+          <select id="sortFilter"><option value="newest">Sort: Newest</option><option value="deadline">Sort: Deadline</option><option value="trust">Sort: Highest Trust Score</option></select>
+        </div>
+        <div id="homeBoard" class="board"></div>
+      </section>
+
+      <section class="section-card">
+        <h2>Near You</h2>
+        <p class="small">Programs are prioritized by your selected city in the toolbar.</p>
+        <div id="nearYouBoard" class="board"></div>
+      </section>
+
+      <section class="section-card">
+        <h2>Top Programs This Week</h2>
+        <div id="weeklyBoard" class="board"></div>
+      </section>
+
+      <section class="section-card grid-2" id="homepage-compare">
+        <div>
+          <h3>Boost option (for companies)</h3>
+          <p class="small">Boost this post for 3 days and appear on top with a golden pin.</p>
+          <button type="button">Boost for 450 EGP</button>
+        </div>
+        <div>
+          <h3>Comparison table</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Program</th><th>Duration</th><th>Price</th><th>Location</th><th>Trust</th><th>Seats</th><th>Deadline</th></tr></thead>
+              <tbody id="compareTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>ZeroBase — verified company-based training programs.</span>
+      <span style="margin-left: 12px"><a href="verify.html">Verify a training record</a></span>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/zb-api.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

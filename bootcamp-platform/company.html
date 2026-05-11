@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Profile | ZeroBase</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">ZeroBase Board</a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a class="nav-create-post hidden" href="create-post.html">Post training program</a>
+        </nav>
+        <div class="toolbar">
+          <span id="navGuestSlot"></span>
+          <div id="profileNavSlot" class="profile-nav-slot"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="section-card" id="companyProfile"></section>
+      <section class="section-card">
+        <h2>Analytics Preview (UI Mock)</h2>
+        <div class="grid-2">
+          <div><strong>Program Views:</strong> 12,430</div>
+          <div><strong>Applications:</strong> 1,248</div>
+          <div><strong>Avg Response Time:</strong> 5 hours</div>
+          <div><strong>Completion Rate:</strong> 89%</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/zb-api.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
